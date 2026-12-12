@@ -111,9 +111,11 @@ class BuildSvgTests(unittest.TestCase):
             "CSS",
             "Python",
             "PowerShell",
+            "MDX",
         )
         colors = {DEFAULT_COLORS[language] for language in languages}
         self.assertEqual(len(languages), len(colors))
+        self.assertEqual("#FCB32C", DEFAULT_COLORS["MDX"])
 
     def test_unknown_language_color_is_stable(self):
         first = generated_color("FutureLanguage")
